@@ -1,0 +1,9 @@
+spring:
+  jackson:
+    # does not work. why??
+    property-naming-strategy: SNAKE_CASE
+    default-property-inclusion: NON_NULL
+    visibility:
+      field: non_private
+ffmpeg:
+  path: /usr/local/bin/ffmpeg
