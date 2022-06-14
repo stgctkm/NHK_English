@@ -2,6 +2,8 @@ package eng.nhk_english.application
 
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Service
+import java.nio.file.Files
+import java.nio.file.Paths
 
 
 @Service
@@ -10,7 +12,11 @@ class FFmpegInvoker {
     @Value("\${ffmpeg.path}")
     val ffmpeg: String = ""
 
-    fun invoke(m3u8: String, fileName: String) {
+    fun invoke(m3u8: String, fileName: String, directory: String) {
+
+        val dir = Paths.get(directory)
+        Files.createDirectories(dir)
+
         val cmd: MutableList<String> = ArrayList()
 //        cmd.add("c:/DownloadFiles/freesoft/ffmpeg")
         cmd.add(ffmpeg)
@@ -20,7 +26,8 @@ class FFmpegInvoker {
         cmd.add("copy")
         cmd.add("-bsf:a")
         cmd.add("aac_adtstoasc")
-        cmd.add(fileName)
+        cmd.add("%s/%s".format(directory, fileName))
+
 
         val processBuilder = ProcessBuilder(cmd)
         processBuilder.redirectErrorStream(true)

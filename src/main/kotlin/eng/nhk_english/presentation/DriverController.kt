@@ -21,8 +21,8 @@ class DriverController(
 
     @GetMapping("/")
     fun test() {
-        programUrls.forEach { url ->
-            capture.download(url)
-        }
+//        programUrls.forEach { url ->
+//            capture.download(url)
+//        }
     }
 }
