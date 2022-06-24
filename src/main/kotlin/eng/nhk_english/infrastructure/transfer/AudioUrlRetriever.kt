@@ -15,7 +15,7 @@ import java.time.format.DateTimeFormatter
 
 
 @Component
-class AudioUrlRetriever(/*val client: WebClient*/) : AudioUrlRepository {
+class AudioUrlRetriever(val builder: WebClient.Builder) : AudioUrlRepository {
 
 
     override fun audioSourcesOf(programUrl: String): Sources {
@@ -29,7 +29,9 @@ class AudioUrlRetriever(/*val client: WebClient*/) : AudioUrlRepository {
 //            .build()
 //
 //        val client: WebClient = WebClient.builder().exchangeStrategies(exchangeStrategies).build();
-        val client: WebClient = WebClient.builder().build();
+        // TODO NG
+//        val client: WebClient = WebClient.builder().build();
+        val client: WebClient = builder.build();
 
         val program: Program = client.get().uri(programUrl).accept(MediaType.APPLICATION_JSON)
             .retrieve()
