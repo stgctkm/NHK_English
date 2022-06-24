@@ -1,4 +1,4 @@
-package eng.nhk_english.domain
+package eng.nhk_english.domain.model
 
 enum class Course(val url: String, val courseName: String) {
     news("https://www.nhk.or.jp/radioondemand/json/7512/bangumi_7512_01.json", "ニュースで学ぶ「現代英語」"),

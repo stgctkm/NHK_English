@@ -1,4 +1,4 @@
-package eng.nhk_english.domain
+package eng.nhk_english.domain.model
 
 import com.fasterxml.jackson.databind.PropertyNamingStrategies.*
 import com.fasterxml.jackson.databind.annotation.JsonNaming

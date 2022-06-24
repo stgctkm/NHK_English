@@ -1,7 +1,7 @@
 package eng.nhk_english.application
 
-import eng.nhk_english.domain.Course
-import eng.nhk_english.domain.Sources
+import eng.nhk_english.domain.model.Course
+import eng.nhk_english.domain.model.Sources
 import org.springframework.stereotype.Service
 
 @Service
@@ -18,7 +18,7 @@ class StreamCapture(
     fun download(course: Course) {
         val sources: Sources = audioSourcesOf(course.url)
         sources.list.forEach{
-            ffmpegInvoker.invoke(it.url, "%s.%s.mp4".format(it.name, it.dateText()), course.courseName)
+            ffmpegInvoker.invoke(it.url, "%s.%s".format(it.name, it.dateText()), course.courseName)
         }
     }
 

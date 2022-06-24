@@ -1,7 +1,7 @@
 package eng.nhk_english
 
 import eng.nhk_english.application.StreamCapture
-import eng.nhk_english.domain.Course
+import eng.nhk_english.domain.model.Course
 import org.springframework.boot.ApplicationArguments
 import org.springframework.boot.ApplicationRunner
 import org.springframework.boot.autoconfigure.SpringBootApplication

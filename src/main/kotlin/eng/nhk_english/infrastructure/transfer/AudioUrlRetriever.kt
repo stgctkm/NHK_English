@@ -2,16 +2,12 @@ package eng.nhk_english.infrastructure.transfer
 
 //import eng.nhk_english.infrastructure.transfer.response.Program
 
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.databind.PropertyNamingStrategies
-import com.fasterxml.jackson.databind.PropertyNamingStrategy
 import eng.nhk_english.application.AudioUrlRepository
-import eng.nhk_english.domain.*
+import eng.nhk_english.domain.model.Program
+import eng.nhk_english.domain.model.Source
+import eng.nhk_english.domain.model.Sources
 import org.springframework.http.MediaType
-import org.springframework.http.codec.ClientCodecConfigurer
-import org.springframework.http.codec.json.Jackson2JsonDecoder
 import org.springframework.stereotype.Component
-import org.springframework.web.reactive.function.client.ExchangeStrategies
 import org.springframework.web.reactive.function.client.WebClient
 import org.springframework.web.reactive.function.client.bodyToMono
 import java.time.LocalDateTime
