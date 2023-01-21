@@ -1,8 +1,6 @@
 package eng.nhk_english.application
 
 import eng.nhk_english.domain.model.command.M4A
-import eng.nhk_english.domain.model.command.MP3
-import eng.nhk_english.domain.model.command.MP4
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Service
 import java.nio.file.Files
@@ -15,14 +13,14 @@ class FFmpegInvoker {
     @Value("\${ffmpeg.path}")
     val ffmpeg: String = ""
 
-    fun invoke(m3u8: String, fileName: String, directory: String) {
+    fun invoke(m3u8: String, fileName: String, courseName: String) {
 
-        val dir = Paths.get(directory)
+        val dir = Paths.get("download/$courseName")
         Files.createDirectories(dir)
 
-//        val cmd: MutableList<String> = M4A(ffmpeg, m3u8, fileName, directory).command()
+        val cmd: MutableList<String> = M4A(ffmpeg, m3u8, fileName, courseName).command()
 //        val cmd: MutableList<String> = MP4(ffmpeg, m3u8, fileName, directory).command()
-        val cmd: MutableList<String> = MP3(ffmpeg, m3u8, fileName, directory).command()
+//        val cmd: MutableList<String> = MP3(ffmpeg, m3u8, fileName, directory).command()
 
 
         val processBuilder = ProcessBuilder(cmd)
