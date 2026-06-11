@@ -64,7 +64,17 @@ class AudioUrlRetriever(val builder: WebClient.Builder) : AudioUrlRepository {
 
 
         val sources: List<Source> = skit.episodes
-            .map { Source(it.programTitle, it.streamURL, LocalDate.parse(LocalDate.now().year.toString() + "年" + it.onAirDate(), formatter)) }
+            .map {
+                if (it.onAirDate().startsWith("12")) {
+//                    Source(it.programTitle, it.streamURL, LocalDate.parse((LocalDate.now().year - 1).toString() + "年" + it.onAirDate(), formatter))
+                    Source(it.programTitle, it.streamURL, LocalDate.parse((LocalDate.now().year).toString() + "年" + it.onAirDate(), formatter))
+                } else {
+                    Source(it.programTitle, it.streamURL, LocalDate.parse((LocalDate.now().year).toString() + "年" + it.onAirDate(), formatter))
+                }
+            }
+
+//        val sources: List<Source> = skit.episodes
+//            .map { Source(it.programTitle, it.streamURL, LocalDate.parse(LocalDate.now().year.toString() + "年" + it.onAirDate(), formatter)) }
 
         return Sources(sources)
     }

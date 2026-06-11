@@ -10,8 +10,8 @@ import java.nio.file.Paths
 @Service
 class FFmpegInvoker {
 
-    @Value("\${ffmpeg.path}")
-    val ffmpeg: String = ""
+    @Value(value = "\${ffmpeg.path}")
+    val ffmpeg: String = "/usr/local/bin/ffmpeg"
 
     fun invoke(m3u8: String, fileName: String, courseName: String) {
 

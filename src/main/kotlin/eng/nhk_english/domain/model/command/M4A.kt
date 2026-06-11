@@ -20,6 +20,7 @@ class M4A(val ffmpeg: String,
         val lessonName = fileName
             .replace("ニュースで学ぶ「現代英語」", "")
             .replace("～ハートでつかめ！英語の極意～", "")
+            .replace("ハートでつかめ！英語の極意", "")
             .replace("　Ｌｅｓｓｏｎ", "Lesson")
             .replace("　Ｉｎｔｅｒｖｉｅｗ", "Interview")
             .replace("タイムトライアル", "TimeTrial")
@@ -30,6 +31,8 @@ class M4A(val ffmpeg: String,
             .replace("（", "(")
             .replace("）", ")")
             .replace("　", "")
+            .replace("?", "")
+            .trim()
 
         commandWithMetaData.add("download/$courseName/${changeNumFullToHalf(lessonName)}.m4a")
         return cmd

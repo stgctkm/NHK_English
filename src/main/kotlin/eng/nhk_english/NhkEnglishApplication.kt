@@ -21,13 +21,12 @@ fun main(args: Array<String>) {
 class Runner(val capture: StreamCapture) : ApplicationRunner {
 
     override fun run(args: ApplicationArguments?) {
-//        capture.download(Course.news)
-//        capture.download(Course.english)
-//        capture.download(Course.englishTimeTrial)
 //        capture.download(Course.enjoySimpleEnglish)
-//        capture.download(Course.vocabrider)
-//        capture.download(Course.businessEnglish)
-        Course.values().forEach { course ->  capture.download(course) }
+//        capture.download(Course.news)
+        capture.download(Course.businessEnglish)
+        capture.download(Course.english)
+        capture.download(Course.englishTimeTrial)
+//        Course.values().forEach { course ->  capture.download(course) }
     }
 
 
